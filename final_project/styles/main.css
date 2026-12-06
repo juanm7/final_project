@@ -1,0 +1,409 @@
+/*
+   Juan Montilva
+   12/05/2026
+   Main style sheet for the Ferrari Legends website (iconic Ferraris and
+   the history of Ferrari). Shared by every page of the site.
+*/
+
+/* Colors and fonts used */
+:root {
+    --red: #c8102e;
+    --dark-red: #8b0a1e;
+    --yellow: #ffcc00;
+    --black: #141414;
+    --cream: #f6f2ec;
+    --white: #ffffff;
+    --gray: #5c5c5c;
+    --heading-font: "Oswald", "Arial Narrow", Arial, sans-serif;
+    --body-font: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: var(--black);
+}
+
+body {
+    margin: 0;
+    font-family: var(--body-font);
+    font-size: 100%;
+    line-height: 1.6;
+    color: var(--black);
+    background-color: var(--cream);
+}
+
+img,
+video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+h1, h2, h3 {
+    font-family: var(--heading-font);
+    line-height: 1.2;
+    letter-spacing: .5px;
+}
+
+a {
+    color: var(--red);
+}
+a:hover,
+a:focus {
+    color: var(--dark-red);
+}
+
+/* Header */
+header {
+    background-color: var(--red);
+    color: var(--white);
+    padding: 1em 1.25em;
+    text-align: center;
+    border-bottom: 5px solid var(--yellow);
+}
+.site-name {
+    margin: 0;
+    font-size: 2em;
+    text-transform: uppercase;
+}
+.site-name a {
+    color: var(--white);
+    text-decoration: none;
+}
+.tagline {
+    margin: .25em 0 0 0;
+    font-style: italic;
+}
+
+/*  Nav*/
+nav {
+    background-color: var(--black);
+}
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+nav a {
+    display: block;
+    padding: .8em 1em;
+    color: var(--white);
+    text-decoration: none;
+    font-family: var(--heading-font);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+nav a:hover,
+nav a:focus {
+    color: var(--black);
+    background-color: var(--yellow);
+}
+nav a.current {
+    color: var(--yellow);
+    border-bottom: 3px solid var(--yellow);
+}
+
+/* Main content */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5em 1.25em 2.5em;
+}
+main > h1 {
+    color: var(--red);
+    font-size: 2em;
+    margin-top: .5em;
+    border-left: 6px solid var(--yellow);
+    padding-left: .5em;
+}
+.intro {
+    font-size: 1.1em;
+    max-width: 750px;
+}
+
+/* Home page  */
+.hero {
+    position: relative;
+    margin: 0 0 2em 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--black);
+}
+.hero img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    opacity: .85;
+}
+.hero figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1em 1.25em;
+    color: var(--white);
+    background: linear-gradient(transparent, rgba(0, 0, 0, .85));
+}
+.hero h1 {
+    margin: 0;
+    font-size: 1.8em;
+    color: var(--white);
+}
+.hero p {
+    margin: .25em 0 0 0;
+}
+
+/* Car banner cards */
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5em;
+}
+.card {
+    background-color: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+    border-top: 5px solid var(--red);
+}
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+.card-body {
+    padding: 1em 1.25em 1.25em;
+}
+.card h2,
+.card h3 {
+    margin: 0 0 .25em 0;
+    color: var(--red);
+}
+.card .year {
+    margin: 0;
+    color: var(--gray);
+    font-weight: bold;
+}
+.facts {
+    margin: .75em 0 0 0;
+    padding-left: 1.2em;
+}
+.facts li::marker {
+    color: var(--red);
+}
+.button {
+    display: inline-block;
+    margin-top: .75em;
+    padding: .5em 1.1em;
+    background-color: var(--red);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+}
+.button:hover,
+.button:focus {
+    background-color: var(--yellow);
+    color: var(--black);
+}
+
+/* Spec sheet table */
+.table-wrap {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--white);
+    min-width: 640px;
+}
+caption {
+    caption-side: bottom;
+    padding: .75em 0;
+    font-size: .9em;
+    color: var(--gray);
+    text-align: left;
+}
+th,
+td {
+    padding: .75em 1em;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+thead th {
+    background-color: var(--black);
+    color: var(--yellow);
+    font-family: var(--heading-font);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+tbody tr:nth-child(even) {
+    background-color: #fbf3f3;
+}
+tbody tr:hover {
+    background-color: #ffeeb3;
+}
+tbody th {
+    color: var(--red);
+}
+
+/* History  */
+.history-photo {
+    margin: 1.5em 0;
+}
+.history-photo img {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 8px;
+}
+.history-photo figcaption,
+.video-box figcaption {
+    font-size: .9em;
+    color: var(--gray);
+    margin-top: .4em;
+}
+.timeline {
+    list-style: none;
+    margin: 1.5em 0;
+    padding: 0 0 0 1.25em;
+    border-left: 4px solid var(--red);
+}
+.timeline li {
+    position: relative;
+    margin-bottom: 1.25em;
+    padding-left: .5em;
+}
+.timeline li::before {
+    content: "";
+    position: absolute;
+    left: -1.65em;
+    top: .4em;
+    width: .9em;
+    height: .9em;
+    border-radius: 50%;
+    background-color: var(--black);
+}
+.timeline .year {
+    display: block;
+    font-family: var(--heading-font);
+    font-size: 1.25em;
+    color: var(--red);
+}
+.video-box {
+    margin: 2em 0;
+    padding: 1em;
+    background-color: var(--black);
+    border-radius: 8px;
+}
+.video-box video {
+    width: 100%;
+}
+.video-box h2 {
+    color: var(--yellow);
+    margin-top: 0;
+}
+.video-box figcaption {
+    color: #ccc;
+}
+
+/* Contact */
+.contact-form {
+    background-color: var(--white);
+    padding: 1.25em;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+    max-width: 650px;
+}
+.contact-form label {
+    display: block;
+    margin: .9em 0 .3em 0;
+    font-weight: bold;
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: .6em;
+    font-size: 1em;
+    font-family: var(--body-font);
+    border: 2px solid #ccc;
+    border-radius: 4px;
+}
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--red);
+}
+.contact-form button {
+    margin-top: 1.25em;
+    padding: .7em 1.5em;
+    font-size: 1em;
+    font-weight: bold;
+    color: var(--white);
+    background-color: var(--red);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.contact-form button:hover,
+.contact-form button:focus {
+    background-color: var(--yellow);
+    color: var(--black);
+}
+.email-box {
+    margin-top: 1.5em;
+    padding: 1em 1.25em;
+    border-left: 6px solid var(--yellow);
+    background-color: var(--white);
+    max-width: 650px;
+}
+
+/* Footer */
+footer {
+    background-color: var(--black);
+    color: #ccc;
+    text-align: center;
+    padding: 1.25em;
+    font-size: .9em;
+}
+footer p {
+    margin: .25em 0;
+}
+footer a {
+    color: var(--yellow);
+}
+
+/* Larger screens */
+@media only screen and (min-width: 700px) {
+    .site-name {
+        font-size: 2.6em;
+    }
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .hero h1 {
+        font-size: 2.6em;
+    }
+    .hero figcaption {
+        padding: 2em;
+    }
+}
+
+@media only screen and (min-width: 1000px) {
+    .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .history-layout {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        gap: 2.5em;
+        align-items: start;
+    }
+}
